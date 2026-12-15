@@ -1,0 +1,19 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#ede9fe","primaryBorderColor":"#7c3aed","primaryTextColor":"#0f172a","lineColor":"#64748b","fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"14px"}}}%%
+stateDiagram-v2
+  [*] --> PENDING_PAYMENT: Online order created (awaiting payment)
+  [*] --> PROCESSING: COD order created (payment pending)
+  PENDING_PAYMENT --> PAID: Card or JazzCash payment captured
+  PENDING_PAYMENT --> PROCESSING: Admin confirms a pending order
+  PENDING_PAYMENT --> CANCELLED: Cancel (stock released)
+  PAID --> PROCESSING: Pick and pack
+  PAID --> CANCELLED: Cancel (stock released)
+  PAID --> REFUNDED: Refund issued
+  PROCESSING --> SHIPPED: Handed to courier
+  PROCESSING --> CANCELLED: Cancel before dispatch (stock released)
+  PROCESSING --> REFUNDED: Refund issued
+  SHIPPED --> DELIVERED: Delivered (COD captured)
+  SHIPPED --> REFUNDED: Refund issued
+  DELIVERED --> REFUNDED: Refund issued
+  CANCELLED --> [*]
+  REFUNDED --> [*]
+  DELIVERED --> [*]

@@ -1,0 +1,172 @@
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#ede9fe","primaryBorderColor":"#7c3aed","primaryTextColor":"#0f172a","lineColor":"#64748b","fontFamily":"Segoe UI, Arial, sans-serif","fontSize":"13px"}}}%%
+erDiagram
+  users ||--o{ addresses : "owns"
+  users ||--o{ orders : "places"
+  users ||--o{ reviews : "writes"
+  users ||--o{ wishlist_items : "saves"
+  users ||--o{ order_status_history : "changes"
+  categories ||--o{ products : "classifies"
+  products ||--o{ product_images : "has"
+  products ||--o{ order_items : "referenced by"
+  products ||--o{ reviews : "receives"
+  products ||--o{ wishlist_items : "bookmarked in"
+  orders ||--|{ order_items : "contains"
+  orders ||--o| payments : "paid by"
+  orders ||--o{ order_status_history : "audit trail"
+  order_items ||--o| reviews : "verified purchase"
+
+  users {
+    string id PK
+    string name
+    string email UK
+    string passwordHash
+    Role role
+    string phone
+    string avatarUrl
+    boolean isActive
+    datetime lastLoginAt
+    datetime createdAt
+    datetime updatedAt
+  }
+
+  addresses {
+    string id PK
+    string userId FK
+    string label
+    string fullName
+    string phone
+    string line1
+    string line2
+    string city
+    string state
+    string postalCode
+    string country
+    boolean isDefault
+    datetime createdAt
+    datetime updatedAt
+  }
+
+  categories {
+    string id PK
+    string name UK
+    string slug UK
+    string description
+    string imageUrl
+    int sortOrder
+    boolean isActive
+    datetime createdAt
+    datetime updatedAt
+  }
+
+  products {
+    string id PK
+    string name
+    string slug UK
+    string sku UK
+    string description
+    string categoryId FK
+    int price
+    int compareAtPrice
+    int stock
+    boolean isFeatured
+    boolean isActive
+    float ratingAvg
+    int ratingCount
+    datetime createdAt
+    datetime updatedAt
+  }
+
+  product_images {
+    string id PK
+    string productId FK
+    string url
+    string alt
+    int sortOrder
+    boolean isPrimary
+    datetime createdAt
+  }
+
+  orders {
+    string id PK
+    string orderNumber UK
+    string userId FK
+    OrderStatus status
+    int subtotal
+    int shippingFee
+    int discount
+    int total
+    string currency
+    string shipFullName
+    string shipPhone
+    string shipLine1
+    string shipLine2
+    string shipCity
+    string shipState
+    string shipPostalCode
+    string shipCountry
+    string notes
+    datetime placedAt
+    datetime paidAt
+    datetime shippedAt
+    datetime deliveredAt
+    datetime cancelledAt
+    datetime createdAt
+    datetime updatedAt
+  }
+
+  order_items {
+    string id PK
+    string orderId FK
+    string productId FK
+    string productName
+    string productSku
+    string imageUrl
+    int unitPrice
+    int quantity
+    int lineTotal
+    datetime createdAt
+  }
+
+  payments {
+    string id PK
+    string orderId FK,UK
+    PaymentProvider provider
+    PaymentStatus status
+    int amount
+    string currency
+    string transactionId
+    string cardLast4
+    string failureReason
+    datetime paidAt
+    datetime createdAt
+    datetime updatedAt
+  }
+
+  reviews {
+    string id PK
+    string productId FK
+    string userId FK
+    string orderItemId FK,UK
+    int rating
+    string title
+    string comment
+    ReviewStatus status
+    datetime createdAt
+    datetime updatedAt
+  }
+
+  wishlist_items {
+    string id PK
+    string userId FK
+    string productId FK
+    datetime createdAt
+  }
+
+  order_status_history {
+    string id PK
+    string orderId FK
+    OrderStatus status
+    string changedById FK
+    string note
+    datetime createdAt
+  }
