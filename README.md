@@ -126,7 +126,7 @@ Access is enforced in `src/proxy.ts`, in protected server pages and again inside
 │  └─ proxy.ts               # Next.js 16 route protection (auth + admin gate)
 ├─ docs/
 │  ├─ PROJECT_DOCUMENTATION.md / .html / ShopWave-Project-Documentation.pdf
-│  ├─ ERD.md, API.md, TESTING.md, SCREENSHOTS.md, DEMO_SCRIPT.md
+│  ├─ ERD.md, API.md, TESTING.md, SCREENSHOTS.md
 │  ├─ assets/                # architecture + ERD + order-state diagrams (Mermaid sources, SVG, PNG)
 │  └─ screenshots/           # 16 captured PNGs (1440 px)
 ├─ .env.example
@@ -329,7 +329,7 @@ PENDING_PAYMENT → PAID → PROCESSING → SHIPPED → DELIVERED → REFUNDED
 
 ## Screens
 
-Sixteen screens were captured at a 1440 px viewport; see [`docs/SCREENSHOTS.md`](docs/SCREENSHOTS.md) for the capture guide and the full index, [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) for the 2–3 minute walkthrough, and [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md) for the report with embedded figures.
+Sixteen screens were captured at a 1440 px viewport; see [`docs/SCREENSHOTS.md`](docs/SCREENSHOTS.md) for the capture guide and the full index and [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md) for the report with embedded figures. A 2–3 minute captioned walkthrough video is supplied as an MP4 with the submission package.
 
 | Preview | Screen | What it shows |
 | --- | --- | --- |
@@ -361,7 +361,6 @@ Sixteen screens were captured at a 1440 px viewport; see [`docs/SCREENSHOTS.md`]
 | [`docs/API.md`](docs/API.md) | Full API reference: envelope, status codes, session cookie, every public/customer/admin endpoint, error examples and security notes |
 | [`docs/TESTING.md`](docs/TESTING.md) | Test environment, accounts, payment data, manual matrix for every feature, security checks, automated smoke suite results and limitations |
 | [`docs/SCREENSHOTS.md`](docs/SCREENSHOTS.md) | Capture setup, 16-shot index, core 6–8 submission set and composition rules |
-| [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) | Pre-flight checklist, timed 2:45 walkthrough script, editing notes, backup plan and submission package |
 | [`docs/assets/`](docs/assets) | Mermaid sources (`.mmd`), SVGs and PNGs for architecture, ERD and order state machine |
 
 ### Rebuilding the PDF

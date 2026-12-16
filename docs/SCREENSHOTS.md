@@ -107,7 +107,6 @@ Supporting extras (attach if the form allows more files, or reference in the Git
 | `docs/PROJECT_DOCUMENTATION.md` / `.html` / `ShopWave-Project-Documentation.pdf` | Architecture diagram, ERD summary, order state machine, eight core screenshots (home, catalogue, product, cart, checkout, tracking, admin dashboard, admin order detail, customers) |
 | `README.md` | Links to the docs + a screenshot gallery table |
 | `docs/SCREENSHOTS.md` | This index and capture guide |
-| `docs/DEMO_SCRIPT.md` | Timed walkthrough referencing the same routes/states |
 | `docs/assets/` | Mermaid sources and rendered diagrams |
 | `docs/screenshots/` | All 16 captured PNGs |
 
