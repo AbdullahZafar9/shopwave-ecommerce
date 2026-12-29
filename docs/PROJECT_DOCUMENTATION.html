@@ -520,7 +520,7 @@
 <td><strong>Instructor / evaluator</strong></td>
 <td>Devloria supervisor reviewing Project 7</td>
 <td>Confirm all brief requirements are demonstrably implemented, secure, documented and reproducible</td>
-<td>README, docs PDF, demo video, live app</td>
+<td>README, docs PDF, live app</td>
 </tr>
 </tbody></table>
 <h3>4.2 Functional requirements</h3>
@@ -650,7 +650,7 @@
 <tr>
 <td>FR-20</td>
 <td>Documentation and submission assets</td>
-<td>README, ERD, API reference, testing guide, screenshot index, 15-section report, PDF, 16 screenshots, diagrams, demo video</td>
+<td>README, ERD, API reference, testing guide, screenshot index, 15-section report, PDF, 16 screenshots, diagrams</td>
 <td><code>docs/</code>; <code>npm run docs:build</code></td>
 </tr>
 </tbody></table>
@@ -1540,7 +1540,7 @@ if (updated.count === 0) return { ok: false, error: &quot;Stock changed while yo
 <li><strong>Orders, items, payments and history:</strong> twelve orders <code>SW-2026-0001</code> … <code>SW-2026-0012</code> spread across customers, dates, providers (<code>STRIPE</code>, <code>JAZZCASH</code>, <code>COD</code>) and statuses covering every value (<code>DELIVERED</code>, <code>SHIPPED</code>, <code>PROCESSING</code>, <code>PAID</code>, <code>PENDING_PAYMENT</code>, <code>CANCELLED</code>, <code>REFUNDED</code>). Each order creates line items with price snapshots, a payment record with provider-appropriate receipt metadata, and a chronological <code>OrderStatusHistory</code> timeline (including admin-attributed status changes and COD payment capture on delivery). The number sequences and paid timestamps are internally consistent so dashboard charts, order lists and tracking pages look realistic.</li>
 <li><strong>Reviews and wishlists:</strong> ten reviews across products and customers with a mix of <code>APPROVED</code>, <code>PENDING</code> and <code>REJECTED</code>, plus three wishlist bookmarks. Product <code>ratingAvg</code>/<code>ratingCount</code> values are recomputed from approved reviews at the end of seeding, and any seeded order status/stock relationships are kept consistent.</li>
 </ul>
-<p>The seed is deterministic and safe to re-run. Because <code>npm run smoke</code> creates two real orders and a wishlist cycle, running <code>npm run db:seed</code> afterwards restores the pristine dataset used for the screenshots and demo video.</p>
+<p>The seed is deterministic and safe to re-run. Because <code>npm run smoke</code> creates two real orders and a wishlist cycle, running <code>npm run db:seed</code> afterwards restores the pristine dataset used for the screenshots.</p>
 <h2>8. Testing and validation</h2>
 <h3>8.1 Strategy</h3>
 <p>Verification combines four complementary layers:</p>
@@ -1960,7 +1960,7 @@ DIRECT_URL=&quot;postgresql://postgres:postgres@localhost:5433/shopwave?schema=e
 <li><strong>A complete admin control room</strong>: dashboard KPIs plus four Recharts visualisations, product management with create/edit/archive/restore and validation, order management with search, status tabs, detail dialog, timeline, controlled status transitions, COD payment capture on delivery, refunds and stock restoration, customer directory with edit and suspend/reactivate, and review moderation that recalculates product ratings.</li>
 <li><strong>A normalised, documented database</strong>: eleven Prisma models and five enums in PostgreSQL (dedicated <code>ecommerce</code> schema), transactional writes, race-safe stock decrement, intentional snapshots preserving history, indexes on all hot query paths, and a deterministic seed dataset (19 products, 5 categories, 6 users, 12 orders across every status/provider, 10 reviews, wishlists, addresses).</li>
 <li><strong>Security and quality evidence</strong>: bcrypt (cost 12) and httpOnly JWT sessions, Proxy route guards, database-reloading API role/active checks, ownership enforcement, Zod validation on every mutation, a uniform error envelope, clean typecheck/lint/production build (25 routes), a 27-check smoke suite at <strong>27 passed / 0 failed</strong>, and a documented manual matrix.</li>
-<li><strong>Submission-ready artefacts</strong>: sixteen 1440 px screenshots, rendered architecture/ERD/order-state diagrams, a README, ERD reference, API reference, testing guide, screenshot index, demo video and this PDF report generated reproducibly via <code>npm run docs:build</code>.</li>
+<li><strong>Submission-ready artefacts</strong>: sixteen 1440 px screenshots, rendered architecture/ERD/order-state diagrams, a README, ERD reference, API reference, testing guide, screenshot index and this PDF report generated reproducibly via <code>npm run docs:build</code>.</li>
 </ul>
 <h3>10.2 Demonstrated workflows</h3>
 <table>
@@ -2079,12 +2079,12 @@ DIRECT_URL=&quot;postgresql://postgres:postgres@localhost:5433/shopwave?schema=e
 </tr>
 <tr>
 <td><strong>Deliverables: GitHub link, ERD + 6–8 screenshots, 2–3 minute demo video, documentation PDF</strong></td>
-<td>Project source ready for GitHub push; ERD rendered summary + full column-level diagram + Mermaid sources; sixteen 1440 px screenshots with an eight-shot core set recommended in <code>docs/SCREENSHOTS.md</code>; 2–3 minute <a href="https://github.com/AbdullahZafar9/shopwave-ecommerce/releases/download/v1.0.0/ShopWave-Demo.mp4">recorded demo video</a> (2:46, 1440×900 MP4 with captions, hosted on the v1.0.0 release); this PDF built from Markdown</td>
-<td><code>README.md</code>; <code>docs/ERD.md</code>; <code>docs/assets/erd-summary.png</code>; <code>docs/SCREENSHOTS.md</code>; <code>docs/screenshots/</code>; <code>docs/ShopWave-Project-Documentation.pdf</code>; demo video (v1.0.0 release)</td>
+<td>Project source ready for GitHub push; ERD rendered summary + full column-level diagram + Mermaid sources; sixteen 1440 px screenshots with an eight-shot core set recommended in <code>docs/SCREENSHOTS.md</code>; this PDF built from Markdown</td>
+<td><code>README.md</code>; <code>docs/ERD.md</code>; <code>docs/assets/erd-summary.png</code>; <code>docs/SCREENSHOTS.md</code>; <code>docs/screenshots/</code>; <code>docs/ShopWave-Project-Documentation.pdf</code></td>
 </tr>
 <tr>
 <td><strong>Submission before deadline (12 January 2027)</strong></td>
-<td>Checklist in §10.4: push repository, upload this documentation PDF, add the GitHub link and demo-video link from the v1.0.0 release to the assignment and click <strong>Turn In</strong></td>
+<td>Checklist in §10.4: push repository, upload this documentation PDF, add the GitHub link to the assignment and click <strong>Turn In</strong></td>
 <td>Submission checklist below</td>
 </tr>
 </tbody></table>
@@ -2135,13 +2135,8 @@ DIRECT_URL=&quot;postgresql://postgres:postgres@localhost:5433/shopwave?schema=e
 <td>Ready</td>
 </tr>
 <tr>
-<td>Demo video (2–3 min)</td>
-<td>Recorded walkthrough MP4 (2:46, 1440×900, captioned, 25 fps) hosted on the <a href="https://github.com/AbdullahZafar9/shopwave-ecommerce/releases/download/v1.0.0/ShopWave-Demo.mp4">v1.0.0 release</a></td>
-<td>Recorded — link shared with the assignment</td>
-</tr>
-<tr>
 <td>Assignment submission</td>
-<td>Add repository link, ERD, screenshots, video link and PDF to the Project 7 assignment and click <strong>Turn In</strong></td>
+<td>Add the repository link and documentation PDF (ERD, screenshots and report) to the Project 7 assignment and click <strong>Turn In</strong></td>
 <td><strong>Before 12 January 2027</strong></td>
 </tr>
 </tbody></table>
@@ -2292,7 +2287,7 @@ DIRECT_URL=&quot;postgresql://postgres:postgres@localhost:5433/shopwave?schema=e
 <h2>13. Conclusion</h2>
 <p>ShopWave fulfils the Project 7 brief for <em>E-commerce with Online Payment</em> with a complete, coherent and professionally engineered application. It provides the two required roles — <strong>Admin</strong> and <strong>Customer</strong> — through separate, role-protected surfaces; a public product catalogue with search, filters, sorting and pagination; a persistent cart and a server-side wishlist; a checkout that supports <strong>Stripe-style card payments, a JazzCash wallet and cash on delivery</strong> through a deterministic sandbox gateway with genuine validation and failure semantics; an order history and tracking page backed by an append-only status timeline; verified product reviews with admin moderation and recalculated ratings; and an admin console covering products, orders, customers and reviews alongside live revenue and sales charts.</p>
 <p>The engineering choices that matter most are not visible on a single screen but show up in the system&#39;s behaviour under realistic conditions. Prices, shipping and totals are always recomputed on the server; payments that fail never leave orphan orders; stock is decremented with conditional transactional updates so the last unit cannot be oversold; orders preserve their own receipts and shipping snapshots so history never mutates; products are archived and customers deactivated rather than deleted; reviews require a delivered, owned purchase and only approved reviews affect ratings; sessions are hardened with bcrypt and httpOnly cookies, and API authorisation reloads the account on every request so suspension and role changes take effect immediately. The database is normalised to third normal form with documented snapshots, enums, indexes and explicit referential actions inside a dedicated <code>ecommerce</code> PostgreSQL schema that matches the approved Supabase stack, with a zero-config local PostgreSQL fallback for resilient demonstrations.</p>
-<p>Quality was verified through strict TypeScript, ESLint, a 25-route production build, a 27-check HTTP smoke suite with <strong>27 passes and 0 failures</strong>, a structured manual test matrix covering UI and edge cases, and sixteen captured screenshots. All deliverables for the internship — repository, ERD, screenshots, demo video and this documentation PDF - are prepared for submission before the deadline. The sandbox payment seam, the storage/email scaffolds and the structured roadmap in §12 give a clear, low-risk path from this internship project to a production store that could go live with a real payment provider, hosted PostgreSQL on Supabase and managed deployment.</p>
+<p>Quality was verified through strict TypeScript, ESLint, a 25-route production build, a 27-check HTTP smoke suite with <strong>27 passes and 0 failures</strong>, a structured manual test matrix covering UI and edge cases, and sixteen captured screenshots. All deliverables for the internship — repository, ERD, screenshots and this documentation PDF - are prepared for submission before the deadline. The sandbox payment seam, the storage/email scaffolds and the structured roadmap in §12 give a clear, low-risk path from this internship project to a production store that could go live with a real payment provider, hosted PostgreSQL on Supabase and managed deployment.</p>
 <h2>14. References</h2>
 <ol>
 <li>Vercel, <em>Next.js Documentation (App Router, Route Handlers, Proxy, Server and Client Components)</em> — <a href="https://nextjs.org/docs">https://nextjs.org/docs</a></li>

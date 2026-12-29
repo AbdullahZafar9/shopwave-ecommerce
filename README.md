@@ -248,7 +248,7 @@ The seed clears the existing rows and inserts a realistic, deterministic dataset
 | Reviews | 10 | Mix of `APPROVED`, `PENDING` and `REJECTED` across products, with product ratings computed from approved reviews |
 | Wishlist items | 3 | Across seeded customers |
 
-> `npm run smoke` adds two real orders and one wishlist add/remove cycle. Run `npm run db:seed` again afterwards to return to the clean demo state before screenshots or the demo video.
+> `npm run smoke` adds two real orders and one wishlist add/remove cycle. Run `npm run db:seed` again afterwards to return to the clean demo state before capturing screenshots.
 
 ---
 
@@ -329,7 +329,7 @@ PENDING_PAYMENT → PAID → PROCESSING → SHIPPED → DELIVERED → REFUNDED
 
 ## Screens
 
-Sixteen screens were captured at a 1440 px viewport; see [`docs/SCREENSHOTS.md`](docs/SCREENSHOTS.md) for the capture guide and the full index and [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md) for the report with embedded figures. A 2–3 minute captioned [demo video (2:46, MP4)](https://github.com/AbdullahZafar9/shopwave-ecommerce/releases/download/v1.0.0/ShopWave-Demo.mp4) is hosted on the v1.0.0 GitHub release.
+Sixteen screens were captured at a 1440 px viewport; see [`docs/SCREENSHOTS.md`](docs/SCREENSHOTS.md) for the capture guide and the full index and [`docs/PROJECT_DOCUMENTATION.md`](docs/PROJECT_DOCUMENTATION.md) for the report with embedded figures.
 
 | Preview | Screen | What it shows |
 | --- | --- | --- |
@@ -361,7 +361,6 @@ Sixteen screens were captured at a 1440 px viewport; see [`docs/SCREENSHOTS.md`]
 | [`docs/API.md`](docs/API.md) | Full API reference: envelope, status codes, session cookie, every public/customer/admin endpoint, error examples and security notes |
 | [`docs/TESTING.md`](docs/TESTING.md) | Test environment, accounts, payment data, manual matrix for every feature, security checks, automated smoke suite results and limitations |
 | [`docs/SCREENSHOTS.md`](docs/SCREENSHOTS.md) | Capture setup, 16-shot index, core 6–8 submission set and composition rules |
-| [Demo video (MP4, 2:46)](https://github.com/AbdullahZafar9/shopwave-ecommerce/releases/download/v1.0.0/ShopWave-Demo.mp4) | Silent captioned walkthrough — storefront, sandbox payments, order tracking and admin console — hosted on the v1.0.0 release |
 | [`docs/assets/`](docs/assets) | Mermaid sources (`.mmd`), SVGs and PNGs for architecture, ERD and order state machine |
 
 ### Rebuilding the PDF
