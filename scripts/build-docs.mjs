@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 
 import { marked } from "marked";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import sharp from "sharp";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const docsDir = join(root, "docs");
@@ -23,17 +24,32 @@ if (!existsSync(sourcePath)) {
 let markdown = readFileSync(sourcePath, "utf8");
 
 // Embed local images as data URIs so Chrome needs no file access and the PDF is portable.
-markdown = markdown.replace(/!\[([^\]]*)\]\(((?:assets|screenshots)\/[^)]+)\)/g, (_, alt, relative) => {
+// Screenshots are downscaled to 1280 px JPEG (q80) and diagrams palette-compressed so the
+// final PDF stays comfortably under the 5 MB upload limit of the internship portal.
+const imagePattern = /!\[([^\]]*)\]\(((?:assets|screenshots)\/[^)]+)\)/g;
+for (const match of [...markdown.matchAll(imagePattern)]) {
+  const [full, alt, relative] = match;
   const imagePath = join(docsDir, relative);
   if (!existsSync(imagePath)) {
     console.warn(`Warning: image not found, keeping relative path: ${relative}`);
-    return `![${alt}](${relative})`;
+    continue;
   }
   const extension = relative.split(".").pop()?.toLowerCase() ?? "png";
-  const mime = extension === "svg" ? "image/svg+xml" : `image/${extension}`;
-  const base64 = readFileSync(imagePath).toString("base64");
-  return `![${alt}](data:${mime};base64,${base64})`;
-});
+  let mime;
+  let base64;
+  if (extension === "png") {
+    const pipeline = sharp(imagePath);
+    const buffer = relative.startsWith("screenshots/")
+      ? await pipeline.resize({ width: 1280, withoutEnlargement: true }).jpeg({ quality: 80, mozjpeg: true }).toBuffer()
+      : await pipeline.png({ compressionLevel: 9, palette: true, quality: 90 }).toBuffer();
+    mime = relative.startsWith("screenshots/") ? "image/jpeg" : "image/png";
+    base64 = buffer.toString("base64");
+  } else {
+    mime = extension === "svg" ? "image/svg+xml" : `image/${extension}`;
+    base64 = readFileSync(imagePath).toString("base64");
+  }
+  markdown = markdown.replace(full, () => `![${alt}](data:${mime};base64,${base64})`);
+}
 
 marked.setOptions({ gfm: true, breaks: false });
 
